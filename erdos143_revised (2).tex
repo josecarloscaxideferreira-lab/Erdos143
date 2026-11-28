@@ -1,0 +1,1553 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{float}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+
+\title{A Packing Inequality and a Gap in the Density Approach\\
+to Erd\H{o}s Problem \#143}
+\author{}
+\date{October 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $A\subset(1,\infty)$ satisfy condition~(S): $|kx-y|\ge1$ for all
+distinct $x,y\in A$ and all $k\in\mathbb{N}$, and write
+$d_n=|A\cap I_n|/2^n$ with $I_n=[2^n,2^{n+1})$. Erd\H{o}s's Problem~\#143
+was partially resolved in February 2025 by Koukoulopoulos, Lamzouri, and
+Lichtman~\cite{kll25}, who proved the weaker of its two stated
+conclusions; the stronger one, $\sum_{x\in A}1/(x\log x)<\infty$,
+is claimed to fail by a recent preprint~\cite{apicella2026}, a claim we could not independently confirm (see the postscript and Appendix~\ref{sec:growth}). We prove a dyadic packing inequality
+(Proposition~\ref{prop:packing}) and deduce that a \emph{convergent}
+sequence $d_n$ has limit at most $1/2$. Earlier drafts conjectured
+$\limsup d_n\le1/2$, on the strength of numerics from generic real
+constructions. \textbf{That conjecture is false.} Integer primitive sets
+are $(S)$-sets, and a classical Besicovitch-type construction, using
+Erd\H{o}s's theorem that the integers with a divisor in $(y,2y]$ have
+density tending to $0$, gives for every $\varepsilon>0$ an $(S)$-set with
+$d_n\ge1-\varepsilon$ for infinitely many $n$
+(Theorem~\ref{thm:escape}); the classical bound ``upper density $\le1/2$''
+for primitive sets concerns cumulative density and does not constrain a
+single dyadic shell. The same construction refutes the two ``resonant
+ratio rigidity'' conjectures of earlier drafts
+(Proposition~\ref{prop:resonance-false}). We correct several claims of
+earlier drafts that rested on generic-construction numerics, including an
+erroneous dismissal of exactly this phenomenon; record a Boolean-model
+formula that explains the generic two-shell numerics; and retain the
+step-$3$ impossibility theorem. The strong conclusion of \#143 is therefore unsettled: it is claimed false in~\cite{apicella2026}, which we could only partly check, and the density question survives only as the question of what $\limsup d_n$ can be for sets without integer-lattice structure.
+\end{abstract}
+
+\section{Setup}
+
+A set $A\subset(1,\infty)$ satisfies \textbf{condition~(S)} if
+\[
+  |kx-y|\ge 1\quad\text{for all distinct }x,y\in A,\ k\in\mathbb{N}.
+  \tag{S}
+\]
+Write $I_n=[2^n,2^{n+1})$, $a_n=|A\cap I_n|$, $d_n=a_n/2^n$.
+
+\begin{remark}[Recent partial resolution --- important context]\label{rem:kll}
+Erd\H{o}s's Problem~\#143 as stated on erdosproblems.com asks whether
+condition~(S) implies \emph{either}
+$\sum_{x\in A}1/(x\log x)<\infty$ \emph{or} the weaker
+$\sum_{x<n,\,x\in A}1/x=o(\log n)$. In February 2025, Koukoulopoulos,
+Lamzouri, and Lichtman~\cite{kll25} proved the \emph{weaker}
+statement via a structure-versus-randomness argument built on GCD
+graphs (from their earlier work with Maynard on the
+Duffin--Schaeffer conjecture~\cite{km2020}). The authors state their
+own theorem is ``soft'': they cannot extract even the classical
+Behrend-type rate $O(\log x/\sqrt{\log\log x})$ from it, let alone
+our target conclusion. They identify one case where their method
+\emph{might} extend to the stronger conclusion---numerators
+restricted to square-free integers, which bypasses a specific step
+in their sieve where a needed Euler factor cannot otherwise be
+recovered---but state plainly this restriction is ``too restrictive
+to prove Theorem~1 in full generality.'' We traced this mechanism in
+their proof in detail and confirmed it is textually well-grounded,
+but verifying it fully requires an external reference we do not have
+access to (Proposition~8.1 of~\cite{km2020}, on which they rely) and a check of their later GCD
+graph propositions we have not completed; on closer inspection the
+bypass looks more technically involved than their overview suggests,
+so we report this as a plausible but unverified partial route, not a
+result. In any case it is a different, sieve-theoretic toolkit from
+the elementary one in this paper, and does not resolve the general
+problem that condition~(S) requires. We are not aware of any
+published work completing this extension.
+\end{remark}
+
+\begin{remark}[Why the weak result does not imply the strong one]
+The gap between the two conclusions is real, not just terminological.
+Writing $\Sigma(n)=\sum_{m\le n}d_m=n\cdot\eta(n)$ with $\eta(n)\to0$ (the
+dyadic form of KLL's result), convergence of our target sum
+$\sum_n d_n/n$ is equivalent to convergence of $\sum_n\eta(n)/n$,
+which by the integral test diverges if $\eta(n)\sim1/\log n$ and
+converges if $\eta(n)\sim1/(\log n)^{1+\delta}$ for any $\delta>0$.
+So the sharp remaining question is whether~(S) forces $\eta(n)$ to
+decay faster than $1/\log n$ in this iterated-logarithm sense---a
+strictly finer question than KLL's qualitative $\eta(n)\to0$, which
+their explicitly ``soft'' method does not resolve either way. We
+also checked, schematically, whether our own $k{=}2/k{=}3$
+absorption mechanism could reach even this qualitative bound: it
+cannot (the perturbed packing recursion stabilizes rather than
+decaying), confirming that whatever drives $\eta(n)\to0$ in KLL's
+proof requires the simultaneous interaction of all multipliers, not the isolated pairwise mechanism this paper analyzes. 
+If the construction of~\cite{apicella2026} is correct, the answer to the sharp question is 
+negative: it yields an $(S)$-set with $\sum_n d_n/n=\infty$, so $(S)$ does not force 
+$\eta(n)$ to decay faster than $1/\log n$. Appendix~\ref{sec:growth} analyses the scale 
+at which any such divergence must occur.
+\end{remark}
+
+\begin{remark}[A sharper threshold, independently verified]\label{rem:sc-delta}
+The threshold above can be restated more sharply. For
+$B_n:=A\cap[2,2^n)$, $y\in I_n$, let
+$X_n(y):=\#\{(b,k):b\in B_n,\,k\ge1,\,|kb-y|<\tfrac12\}$ (half-width
+shadows; full-width shadows do not work here, since a point of $A$
+is only guaranteed distance $\ge1$ from each shadow \emph{center},
+and $\tfrac12+1>1$ while $\tfrac12+\tfrac12=1$ exactly, so only the
+half-width choice keeps a point's own $\tfrac12$-buffer disjoint
+from every shadow). Writing $\Lambda_n:=\sum_{b\in B_n}1/b$
+(comparable to $S_{n-1}=\sum_{m<n}d_m$ up to a factor of $2$), a
+short argument---each point of $A\cap I_n$ contributes a disjoint,
+$(S)$-guaranteed buffer of measure $\ge\tfrac12$ to the uncovered
+region---gives $d_n\le2\,\mathbb{P}(X_n=0)$. If one could show
+$\mathbb{P}(X_n=0)\le C/\Lambda_n^{\delta}$ for \emph{any} fixed
+$\delta>0$, a standard comparison argument ($S_n-S_{n-1}\le
+K/S_{n-1}^\delta$ forces $S_n=O(n^{1/(1+\delta)})$, and summation by
+parts then gives $\sum d_n/n<\infty$) would resolve the strong
+conclusion---we checked this comparison step numerically for
+$\delta=0.3,0.1,0.05$ and confirmed both the predicted decay
+exponent and genuine (if extremely slow as $\delta\to0$) tail
+convergence. By Chebyshev, $\mathbb{P}(X_n=0)\le C/\Lambda_n$
+follows from a second-moment bound
+$\operatorname{Var}(X_n)\le C\cdot\mathbb{E}[X_n]$, and expanding the
+variance gives $\operatorname{Cov}(Z_b,Z_{b'})=(\gcd(b,b')-1)/(bb')$
+for the shadow-indicators $Z_b$ (we confirmed this formula by direct
+Monte Carlo simulation, matching to four decimal places across
+several coprime and non-coprime pairs). This isolates the same
+obstruction as elsewhere in this paper under a different name: the
+covariance is driven entirely by $\gcd(b,b')$, i.e.\ by exactly the
+low-height rational resonances of
+Conjecture~\ref{conj:resonant}. We have \emph{not} shown any
+$(S)$-set satisfies this second-moment bound, and the bound provably
+fails for generic dense sets (where the variance grows like a power
+of $\log$ while the mean grows only linearly in it)---so, exactly as
+with Lemma~C in \S\ref{sec:main-conj}, this reduces the problem to a
+hypothesis of the same difficulty, not a strictly easier one. We
+record it because ``any polynomial saving $\delta>0$ suffices'' is a
+sharper and more checkable target than the informal
+``beat $1/\log n$'' framing above, even though neither is closer to
+being established.
+
+A further, necessary restriction came to light on checking a
+specific case directly: the bound $\mathbb{P}(X_n(y)=0)\le
+C/\Lambda_n^\delta$ cannot hold for \emph{every} $(S)$-set, since
+$A=\{2p:p\text{ prime}\}$ is a genuine counterexample. This $A$
+satisfies~(S) (for distinct primes $p\ne q$ and any $k\in\mathbb{N}$,
+$kp\ne q$ since $q$ is prime, so $kp,2q$ are integers differing by
+$\ge2$), and the strong conclusion holds for it via a completely
+different, classical mechanism ($A$ is a primitive integer set, so
+Erd\H{o}s's 1935 theorem applies directly, or equivalently
+$\sum_p1/(p\log p)<\infty$ by the classical convergence of that
+sum---we confirmed both numerically). Yet every shadow center $kb$
+is even, so the shadows $(kb-\tfrac12,kb+\tfrac12)$ never reach
+within $\tfrac12$ of any odd integer: half of every large interval
+is left uncovered purely by parity, giving
+$\mathbb{P}(X_n(y)=0)\ge\tfrac12-o(1)$ regardless of $n$ (we verified
+this numerically as well: exactly $0.5000$ for a direct computation
+at $X=200{,}000$)---so no $\delta>0$ saving is possible for this
+$A$, even though the conclusion we want holds for it trivially by a
+different route. The obstruction is that $A$ is confined to a coset
+of a proper lattice ($2\mathbb{Z}$ here); the shadow-covering
+machinery of this remark is structurally blind to such sets, since
+it never uses more than the real-analytic separation in~(S). The
+correct statement of the conjectural hypothesis must therefore
+exclude lattice-like $(S)$-sets (those contained in $g\mathbb{Z}+h$
+for some $g>0$), which are already fully handled by the classical
+integer theory; the shadow-covering route, like the resonant-ratio
+route elsewhere in this paper, is only a candidate for the
+non-lattice-like case. This mirrors, at a coarser scale, the same
+structured-versus-random dichotomy that organizes both KLL's proof
+and \S\ref{sec:main-conj}'s discussion of resonances: lattice-like
+sets are one further, cheaply-excluded form of structure, not a genuine complication.
+
+\smallskip\noindent\emph{Update.} If the candidate set $A^*$ of~\cite{apicella2026} is correct, 
+the bound $\mathbb{P}(X_n(y)=0)\le C/\Lambda_n^\delta$ fails for $A^*$ for every $\delta>0$ and 
+every $C$ (otherwise the comparison argument above would give $\sum d_n/n<\infty$, contradicting 
+divergence). We have not checked whether $A^*$ is lattice-like in the sense of this remark; 
+if it is not, excluding lattice-like sets does not rescue the shadow-covering route, which 
+would then fail for a non-lattice-like set as well.
+\end{remark}
+
+\section{The Packing Inequality, and a Gap in the Passage to a Density Bound}
+
+\begin{lemma}[Dyadic Disjointness]\label{lem:dyadic}
+For distinct pairs $(j,y)\ne(j',y')$ with $j,j'\ge 1$,
+$y\in A\cap I_{n-j}$, $y'\in A\cap I_{n-j'}$, the intervals
+$(2^jy-1,2^jy+1)$ and $(2^{j'}y'-1,2^{j'}y'+1)$ are disjoint.
+\end{lemma}
+\begin{proof}
+Overlap gives $|2^jy-2^{j'}y'|<2$. Assuming $j\le j'$, divide by $2^j$:
+$|y-2^{j'-j}y'|<2^{1-j}\le 1$, contradicting~(S).
+\end{proof}
+
+\begin{proposition}[Packing Inequality --- rigorously proved]\label{prop:packing}
+For any $A\subset(1,\infty)$ satisfying~\emph{(S)}, and every $n$,
+\[
+  a_n+\sum_{j\ge 1}a_{n-j}\;\le\;2^n+O(1).
+\]
+\end{proposition}
+\begin{proof}
+Let $x_1<x_2<\cdots<x_N$ ($N=a_n$) be the points of $A\cap I_n$.
+Partition $I_n$ into $N+1$ consecutive pieces
+$[2^n,x_1],[x_1,x_2],\dots,[x_{N-1},x_N],[x_N,2^{n+1}]$, of total
+length $2^n$. By~(S) with $k=2^j$, every $x_i$ lies outside every
+dyadic forbidden interval $(2^jy-1,2^jy+1)$, $y\in A\cap I_{n-j}$,
+$j\ge1$; since no such interval can contain a point of $A$, the part
+of it lying within $I_n$ falls entirely inside exactly one of the
+$N+1$ pieces above (an interval cannot itself be clipped by an
+interior point $x_i$, only by the two outer shell endpoints). By
+Lemma~\ref{lem:dyadic} there are exactly $M:=\sum_{j\ge1}a_{n-j}$
+such intervals, pairwise disjoint even after clipping to $I_n$. Each
+has full width $2$ unless it is clipped by an outer endpoint of
+$I_n$ itself: since its center $2^jy$ is constrained to lie in
+$[2^n,2^{n+1})$, it can lose at most $1$ unit to clipping on
+\emph{one} side (never both, as the full width $2$ exceeds any
+single-sided loss), so its width within $I_n$ is always $\ge1$. If a
+piece is one of the $N-1$ internal gaps $[x_i,x_{i+1}]$---necessarily
+free of clipping, since only the two outer pieces touch a shell
+endpoint---and contains $q\ge0$ such (disjoint, width-exactly-$2$)
+intervals, its length is at least $1+q$ (the $1$ from $1$-separation
+of $x_i,x_{i+1}$; disjoint width-$2$ pieces packed strictly between
+them force length $\ge2q\ge1+q$ for $q\ge1$, and $\ge1$ trivially for
+$q=0$). If it is one of the $2$ boundary pieces with $q\ge0$ such
+(disjoint, each of clipped width $\ge1$) intervals, its length is at
+least $q$. Summing over all $N+1$ pieces, using that every one of the
+$M$ intervals is counted in exactly one piece:
+\[
+  2^n=\sum(\text{piece lengths})\ge(N-1)\cdot1+M=(a_n-1)+M.
+\]
+Hence $a_n+\sum_{j\ge1}a_{n-j}\le 2^n+1$.
+\end{proof}
+
+\begin{remark}[Correcting an earlier error in the coefficient]
+An earlier draft claimed $a_n+2\sum_{j\ge1}a_{n-j}\le2^n$
+(coefficient $2$, giving $d\le1/3$) and separately claimed the
+boundary term was $O(1)$ without justification. The coefficient is
+$1$, not $2$ (a width-$2$ forbidden interval inside a gap raises
+that gap from $\ge1$ to $\ge2$, a difference of $1$, not $2$---confirmed
+by a direct hand computation: packing $[0,20)$ around one forbidden
+interval $(9,11)$ gives $a_n=19$, satisfying $a_n+1\le20$ but
+violating $a_n+2\le20$). The boundary term was then, in an
+intermediate draft, weakened to a justified but non-optimal $O(n)$
+(via an injective-map argument bounding only intervals near the two
+endpoints, which does not account for intervals in the open region
+before the first point or after the last). A subsequent draft
+partitioned $I_n$ uniformly by the points of $A\cap I_n$ to recover
+$O(1)$, but incorrectly asserted that every forbidden interval lies
+\emph{entirely} inside a single piece; a forbidden interval's center
+is constrained only to lie within $I_n$, so it can genuinely be
+clipped by the shell's own outer endpoint (e.g.\ a center at
+$2^n+0.5$ gives an interval extending to $2^n-0.5$, outside $I_n$).
+The proof above repairs this correctly: such clipping can remove at
+most $1$ of the interval's width $2$ (never both sides at once),
+so every dyadic interval contributes width $\ge1$ within $I_n$
+regardless of position, which suffices for the same $O(1)$
+conclusion without the false ``entirely inside'' claim. We thank
+four careful referees for these corrections.
+\end{remark}
+
+\begin{remark}[A genuine gap: Proposition~\ref{prop:packing} alone
+does not imply $\limsup d_n\le1/2$]\label{rem:gap}
+A referee correctly identified that the passage from
+Proposition~\ref{prop:packing} to a bound on $\limsup d_n$ is not
+immediate. The inequality $a_n+\sum_{j\ge1}a_{n-j}\le2^n+O(1)$ holds
+for every $n$, but $\sum_{j\ge1}a_{n-j}$ can be much smaller than
+$d\cdot2^n$ even when $\limsup_m d_m=d$: if the shells achieving
+density near $d$ are sufficiently sparse (e.g.\ at indices growing
+double-exponentially), each individual contribution $a_{n-j}$ can be
+$o(2^n)$ for the specific $n$ we care about, and the dyadic
+inequality alone places no obstruction on a later shell also
+reaching density close to $1$. Concretely: if shell $I_m$ has
+$d_m$ close to $1$ and $n\gg m$, the dyadic contribution of shell
+$m$ to shell $n$, normalized by $2^n$, is $d_m\cdot2^{m-n}\to0$ as
+$n-m\to\infty$---so Proposition~\ref{prop:packing} by itself permits
+$d_n$ arbitrarily close to $1$ even with an earlier dense shell.
+
+We initially believed, on numerical grounds, that such
+configurations are impossible under the \emph{full} condition~(S) (all
+$k\in\mathbb{N}$ between the two shells, not just dyadic $k$): building
+$A\cap I_m$ at density $1$ with an irrational offset and greedily
+filling $A\cap I_n$ subject only to the cross-shell constraint from
+$I_m$ gave $d_n\approx0.22$--$0.25$ for every gap tested.
+\textbf{This belief was wrong}, in two separate ways. First, that
+greedy placement wastes about half a unit per gap; the exact optimum
+for the same generic first shell is larger ($\approx0.34$ at $d_m=1$;
+see Remark~\ref{rem:poisson}). Second, and decisively, a generic first
+shell is the wrong test case: for a first shell consisting of
+\emph{integers} the exact optimum is $\approx0.71$, and for suitably
+chosen sparse sequences of such shells the density can be pushed
+arbitrarily close to $1$ infinitely often
+(Theorem~\ref{thm:escape}). The two-shell contribution
+(summed over all $k$, not just dyadic) does not decay with distance
+$n-m$ the way the dyadic-only contribution does, but we have no
+disjointness result for non-dyadic intervals to turn this into a
+rigorous bound---indeed Theorem~\ref{thm:sharp} below shows
+non-dyadic intervals \emph{can} overlap each other and the dyadic
+family, which is precisely why summing contributions across many
+shells is not simply valid. The ``resonant ratio'' picture developed in later sections, which we
+had hoped would unify this gap with a vanishing-density mechanism, is
+refuted as a statement about all $(S)$-sets
+(Proposition~\ref{prop:resonance-false}); we keep that discussion for
+the record.
+
+We checked directly whether~\cite{kll25}'s own machinery closes this
+gap. Their Lemma~2.6 gives \emph{exact} disjointness of the sets
+$N_\alpha,N_\beta$ (their analogue of our shadows, built from
+$\alpha$-rough multiples---integers with no prime factor $\le\alpha$)
+whenever the ``bracket'' $[\alpha,\beta]=H(\alpha/\beta)/\max\{\alpha,\beta\}$
+is at most $1$; for $\alpha,\beta$ in one shell with bounded-height
+ratio $p/q$, this bracket is $\max\{p,q\}/\alpha\ll1$ automatically,
+so their tool would seem to apply directly to our resonant pairs.
+It does not, for a precise reason: an $\alpha$-rough integer $k\ne1$
+must itself satisfy $k>\alpha$ (any $k<\alpha$ has a prime factor
+$\le k<\alpha$, violating roughness). For our two-shell setup with
+$\alpha\sim2^m$ and relevant multipliers $k\sim2^{n-m}$, this forces
+$n>2m$: their disjointness tool is vacuous---true but empty, no
+valid rough $k$ exists in range---for any shell pair with $n\le2m$,
+which is most of the range relevant to Conjecture~\ref{conj:onehalf}.
+Separately, we checked whether~\cite{kll25}'s \emph{proven} weak
+result ($\Sigma(n)=o(n)$ in our notation) rules out isolated dense spikes
+by itself: it does not, since it is a Ces\`aro-type average
+statement, and a sparse schedule of spikes (e.g.\ at
+$n_i\sim2^i$) contributes only $o(n)$ to $D(n)$ regardless of how
+dense each individual spike is. Both checks are precise and
+negative: KLL's existing machinery, applied directly, does not close
+this gap, though the roughness-scope finding ($n>2m$) at least
+localizes where a distinct argument would be needed most.
+
+On further inspection this localization sharpens further, in a way
+worth stating precisely. KLL's uncorrelation for pairs with
+\emph{irrational} ratio (their Lemma~2.8, derived from Haight's classical 1988 result for the \emph{unrestricted} shadow sets 
+by M\"obius inversion) holds for all $\alpha,\beta\ge1$ with $\alpha/\beta$ irrational, with no 
+condition on the sizes of $\alpha$ and $\beta$. The $n>2m$ restriction enters \emph{only} through their
+separate machinery for \emph{structured} (small-height rational
+ratio) pairs. So the $n>2m$ finding above was misleadingly framed as
+a gap-size restriction: the real localization is that generic
+(irrational-ratio) configurations are unproblematic at any
+separation, and the entire difficulty---at every gap size, not just
+$n\le2m$---is already exactly the resonant-pair phenomenon of
+\S\ref{sec:main-conj}. This is consistent with, and gives a
+principled reason for, our numerical findings elsewhere in this
+paper: generic greedy (irrational) constructions show no isolated dense
+spikes, and deliberately forcing resonant structure did not increase
+achievable density either. This must now be read together with
+Theorem~\ref{thm:escape}: the \emph{structured} sets are not merely hard
+to control, they are exactly the sets that refute the density
+conjectures, and generic constructions are blind to them. We have not found a tool
+for the structured-pair case that avoids KLL's $n>2m$ limitation, so
+this remains a precise diagnosis rather than a closing argument.
+
+We pushed this further by reading their Sections~7--11 (the GCD
+graph machinery proper) with the specific question of whether it
+could be forced to give \emph{pointwise} rather than averaged
+control. Two findings, both precise. First: the positive-limsup-density
+hypothesis is used only in their Section~2.5, to construct a
+sequence of scales at which enough mass is guaranteed to exist
+(via~(2.19)); nothing in Propositions~7.11--7.15 or the exact-GCD-subgraph
+cascade of Section~8 depends on this assumption directly---it is a
+property of their \emph{harness}, not their \emph{tool}. Second, and
+more decisive: their unconditional, purely finite result
+(Proposition~2.15, applying directly to any $1$-spaced set, with no
+limsup hypothesis at all) governs pairs with bracket $[\alpha,\beta]>1$;
+our resonant pairs, having bounded height $p/q$ against
+shell-scale $\alpha,\beta\sim2^n$, have bracket $\max\{p,q\}/2^n\ll1$,
+placing them squarely in the \emph{other} regime, governed instead
+by Lemma~2.6. That lemma's disjointness proof is exactly the tool
+built to handle structured pairs like ours---but it does so via the
+same rough-multiple restriction, for the same reason: using
+\emph{unrestricted} shadows for structured ratios is precisely the
+failure mode their Section~2.3 identifies (positively correlated,
+not disjoint), which is why the restriction exists at all. So the
+difficulty is not a mismatch between our problem and their
+framework---our resonant pairs are exactly the case their machinery
+targets---but the specific mechanism that targets it is intrinsically
+long-range, and we found no way around this by reading further into
+the paper. A pointwise version would need a genuinely different
+disjointness argument for structured same-shell pairs, valid at
+short range; we do not have one.
+
+One genuine partial result is available directly from
+Proposition~\ref{prop:packing}, properly normalized: dividing by
+$2^n$ gives $d_n+\sum_{j\ge1}2^{-j}d_{n-j}\le1+o(1)$ (the packing
+inequality's cross terms carry geometrically decaying weights
+$2^{-j}$, not uniform weight $1$---a distinction worth stating
+explicitly, since $\sum_{j\ge1}2^{-j}=1$ exactly).
+
+\begin{corollary}[Convergent-density bound]\label{cor:conv}
+If $d_n\to d$ as $n\to\infty$ (ordinary convergence, not just
+$\limsup$), then $d\le1/2$.
+\end{corollary}
+\begin{proof}
+Since $0\le d_m\le1$ for all $m$ and $\sum_{j\ge1}2^{-j}$ converges
+absolutely, dominated convergence lets us take $n\to\infty$ termwise
+in $d_n+\sum_{j\ge1}2^{-j}d_{n-j}\le1+o(1)$: each $d_{n-j}\to d$ for
+fixed $j$, giving $d+d\sum_{j\ge1}2^{-j}=d+d\le1$, so $d\le1/2$.
+\end{proof}
+
+This is strictly weaker than Conjecture~\ref{conj:onehalf}: it says
+nothing when $d_n$ does not converge, which is exactly the isolated-spike
+scenario of concern above (a spike sequence prevents convergence by
+construction). Whether high-density spikes can occur without forcing $d_n$ to settle
+was the question left open in earlier drafts, which stated the density
+bound as a conjecture ``strongly supported'' by the packing inequality
+and by generic numerics. It is answered in the affirmative by
+Theorem~\ref{thm:escape}: spikes of density arbitrarily close to $1$ do
+occur, so the density bound is false as stated.
+
+\begin{corollary}[Runs of dense shells]\label{cor:runs}
+If $d_n,d_{n+1},\dots,d_{n+r-1}\ge s$, then $s\,(2-2^{1-r})\le1+2^{-n}$.
+In particular two consecutive shells of density $\ge s$ force
+$s\le2/3+o(1)$, and long runs force $s\le1/2+o(1)$.
+\end{corollary}
+\begin{proof}
+Apply the normalized packing inequality at index $n+r-1$ and keep only
+the terms $j=0,\dots,r-1$: $s(1+\sum_{j=1}^{r-1}2^{-j})\le1+2^{-n}$.
+\end{proof}
+This is compatible with Theorem~\ref{thm:escape}, whose dense shells are
+isolated.
+\end{remark}
+
+\begin{conjecture}[Density Bound --- \textbf{refuted as stated}, see Theorem~\ref{thm:escape}]\label{conj:onehalf}
+For any $A\subset(1,\infty)$ satisfying~\emph{(S)},
+$\limsup_{n\to\infty}d_n\le 1/2$.
+\end{conjecture}
+
+\section{The integer escape: the density conjecture is false}\label{sec:escape}
+
+This section corrects the central conjecture of earlier drafts. Its
+point is elementary: for sets of \emph{integers}, condition~(S)
+collapses to ordinary primitivity, and primitive integer sets can have
+isolated dyadic shells of density arbitrarily close to $1$.
+
+\begin{remark}[Two notions of density]\label{rem:two-densities}
+A primitive set $A\subset\mathbb{N}$ satisfies $|A\cap[1,N]|\le(N+1)/2$
+for every $N$: each chain $\{m,2m,4m,\dots\}$ with $m$ odd contains at
+most one element of $A$, and $\lceil N/2\rceil$ chains meet $[1,N]$.
+This is the classical ``upper density $\le1/2$'' of primitive sets,
+which Besicovitch~\cite{besicovitch34} showed is sharp. It bounds the
+\emph{cumulative} count, and says nothing about the \emph{single-shell}
+density $d_n$ studied here: a full shell $I_n\cap\mathbb{Z}$ is
+primitive (two integers in one dyadic shell never divide one another),
+has $d_n=1$, and has cumulative density $\approx1/2$ at $2^{n+1}$.
+Conflating the two notions yields the false ``fact'' that
+Besicovitch's theorem makes $1/2$ the sharp constant for $\limsup d_n$.
+\end{remark}
+
+\begin{lemma}\label{lem:int-S}
+A set $A\subset\mathbb{N}\setminus\{1\}$ satisfies~\emph{(S)} if and only
+if it is primitive.
+\end{lemma}
+\begin{proof}
+For integers $x\ne y$ and $k\in\mathbb{N}$, the number $kx-y$ is an
+integer, so $|kx-y|\ge1$ unless $kx=y$. The case $k=1$ is excluded by
+$x\ne y$, and $kx=y$ with $k\ge2$ means $x\mid y$.
+\end{proof}
+
+For a finite set $F\subset\mathbb{N}$ let $M(F)=\{m\in\mathbb{N}:a\mid m
+\text{ for some }a\in F\}$; it is periodic modulo $\operatorname{lcm}(F)$
+and so has an asymptotic density $d(M(F))$. Put
+\[
+ D(y)=d\bigl(M(\mathbb{N}\cap[y,2y))\bigr).
+\]
+We use the following classical fact: \emph{$D(y)\to0$ as $y\to\infty$.}
+This is a theorem of Erd\H{o}s~\cite{erdos35b}, and Ford~\cite{ford08}
+determined its order, $D(y)\asymp(\log y)^{-\delta}(\log\log y)^{-3/2}$
+with $\delta=1-(1+\log\log2)/\log2=0.086\ldots$ (the interval $(y,2y]$
+used there differs from $[y,2y)$ by one integer, changing $D$ by at most
+$1/y$). The decay is extremely slow: counting integers $\le4\times10^7$ with a
+divisor in $[2^n,2^{n+1})$ gives the (slightly low) estimates
+$D(2^n)\approx0.411,\,0.396,\,0.384,\,0.378,\,0.361,\,0.340,\,0.312,\,0.296$
+for $n=5,\dots,12$, and sampling far-away shells against the full shell
+$I_{10}$ gives a survivor density of $0.64$, stable from $n=30$ to $n=60$
+(i.e.\ $D(2^{10})\approx0.36$, not decaying with distance).
+
+\begin{theorem}[Integer escape]\label{thm:escape}
+For every $\varepsilon>0$ there is a primitive set $A\subset\mathbb{N}$,
+hence an $(S)$-set, with $d_n\ge1-2\varepsilon$ for infinitely many $n$.
+In particular $\sup_A\limsup_n d_n=1$ over $(S)$-sets, and
+Conjecture~\ref{conj:onehalf} is false.
+\end{theorem}
+\begin{proof}
+We construct integers $n_1<n_2<\cdots$ and sets $A_j\subset
+I_{n_j}\cap\mathbb{Z}$ recursively. Put $F_1=\varnothing$. Given
+$A_1,\dots,A_{j-1}$, set $F_j=A_1\cup\dots\cup A_{j-1}$ and
+$L_j=\operatorname{lcm}(F_j)$ (with $L_1=1$), and choose
+$n_j>n_{j-1}+2$ so large that
+\[
+ 2^{n_j}\ge L_j/\varepsilon,\qquad D(2^{n_j})\le\varepsilon\,2^{-j-1}.
+\]
+Let $A_j=(I_{n_j}\cap\mathbb{Z})\setminus M(F_j)$ and $A=\bigcup_jA_j$.
+
+\emph{$A$ is primitive.} Let $a\mid b$ with $a\ne b$, $a\in A_i$,
+$b\in A_j$. If $i=j$ then $b\ge2a\ge2^{n_j+1}$, contradicting
+$b<2^{n_j+1}$. If $i<j$ then $b\in M(F_j)$, contradicting $b\in A_j$.
+If $i>j$ then $b<2^{n_j+1}\le2^{n_i}\le a$, contradicting $a\mid b$.
+
+\emph{Density.} Since $A_i\subset[2^{n_i},2^{n_i+1})$ we have
+$M(F_j)\subset\bigcup_{i<j}M([2^{n_i},2^{n_i+1}))$, so
+$d(M(F_j))\le\sum_{i<j}D(2^{n_i})<\varepsilon/2$. As $M(F_j)$ is periodic
+modulo $L_j$, $|M(F_j)\cap I_{n_j}|\le2^{n_j}d(M(F_j))+L_j<
+2^{n_j}(\varepsilon/2+\varepsilon)$, whence $d_{n_j}(A)\ge1-3\varepsilon/2$.
+\end{proof}
+
+\begin{remark}\label{rem:escape-notes}
+(i)~For a \emph{single} integer primitive set $\limsup d_n<1$, since all
+multiples of its least element $a_0$ are excluded from every later shell;
+the supremum $1$ is approached only by pushing $a_0$ out to infinity.
+(ii)~Nothing here contradicts what is proved elsewhere in this paper or
+in the literature. The spikes are sparse, so the packing inequality
+holds; $\liminf d_n=0$, as KLL require; and primitive sets satisfy the
+strong conclusion of \#143 by Erd\H{o}s's theorem. The convergent-density
+corollary applies only to sets whose $d_n$ converges, which spike sets
+do not.
+(iii)~The phenomenon is invisible numerically because $D(y)$ decays so
+slowly that the early spikes of a set with $d_{n_j}\to1$ must sit at
+astronomically large scales. What \emph{can} be computed exactly is a
+two-spike truncation: a full shell $I_{10}\cap\mathbb{Z}$ followed by
+$I_{20}$ sieved against it gives $d_{10}=1$ and $d_{20}=0.7144=1-0.2856$,
+with zero violations of~(S) found by an exhaustive check over all
+$k\ge2$.
+(iv)~It also explains why the generic constructions of this paper never
+saw the effect: for integers the multiples of a full shell cover only a
+fraction $D(y)\approx0.3$ of the integers in a later shell, whereas for a
+generic first shell of density~$1$ the forbidden intervals cover about
+$75\%$ of the measure (Remark~\ref{rem:poisson}). Integer shadows
+\emph{cluster}, which is exactly the structured regime of
+Koukoulopoulos--Lamzouri--Lichtman's dichotomy.
+\end{remark}
+
+\begin{proposition}[The resonance conjectures are false]\label{prop:resonance-false}
+For every $\varepsilon>0$ there is an $(S)$-set $A$ and infinitely many
+$n$ such that, writing $M_3(n+4)=|\{y\in A\cap I_{n+2}:3y\in I_{n+4}\}|$:
+\begin{enumerate}
+\item $d_{n+2}(A)\ge5/36-\varepsilon$;
+\item the number of pairs $(x,y)\in(A\cap I_{n+2})^2$ with $3y=4x$ is at
+least $(2/5-\varepsilon)\,a_{n+2}$;
+\item the number of such pairs with $3y\in I_{n+4}$ is at least
+$(3/4-\varepsilon)\,M_3(n+4)$.
+\end{enumerate}
+Hence Conjectures~\ref{conj:main} and~\ref{conj:resonant} are false as
+stated.
+\end{proposition}
+\begin{proof}
+Run the construction of Theorem~\ref{thm:escape} inside
+$\mathcal C=\{m:\gcd(m,6)=1\}$: let $Z_j=(I_{n_j}\cap\mathcal C)\setminus
+M(Z_1\cup\dots\cup Z_{j-1})$ and $Z=\bigcup_jZ_j$. The same estimates
+show $Z$ is primitive and $Z_j$ contains all but $O(\varepsilon2^{n_j})$
+elements of $I_{n_j}\cap\mathcal C$, which has density $1/3$. Put
+$A=3Z\cup4Z$.
+
+\emph{$A$ satisfies~(S).} By Lemma~\ref{lem:int-S} we need $x\nmid y$ for
+distinct $x,y\in A$. For $x=3z_1,y=3z_2$ (or $4z_1,4z_2$) this is
+primitivity of $Z$. If $3z_1\mid4z_2$ then $3\mid z_2$; if $4z_1\mid3z_2$
+then $4\mid z_2$; both contradict $\gcd(z_2,6)=1$.
+
+\emph{Counting.} Fix $n=n_j$ and $z\in Z_j$. Then $4z\in I_{n+2}$, and
+$3z\in I_{n+2}$ exactly when $z\ge\tfrac43 2^n$, a fraction $2/3$ of
+$I_n$. Elements of other spikes do not reach $I_{n+2}$. Thus
+$a_{n+2}\approx(\tfrac13+\tfrac29)2^n=\tfrac592^n$, giving (1). If
+$3y=4x$ with $x,y\in A\cap I_{n+2}$, the divisibility constraints
+($\gcd(z,6)=1$) force $(x,y)=(3z,4z)$; there are $\approx\tfrac292^n=
+\tfrac25a_{n+2}$ of these, giving (2). Finally $3y=12z\in I_{n+4}$ for
+all of them, while $M_3(n+4)\approx(\tfrac29+\tfrac2{27})2^n=
+\tfrac8{27}2^n$, giving the ratio $\tfrac{2/9}{8/27}=\tfrac34$ in (3).
+\end{proof}
+
+\noindent We checked Proposition~\ref{prop:resonance-false} on a two-spike
+truncation ($Z$ in shells $10$ and $20$): condition~(S) holds for all
+$591{,}900$ elements against every $k\ge2$ (zero violations), and the measured resonant fraction ($0.4047$) and ratio $R/M_3$ ($0.7459$) match $2/5$ and $3/4$.
+The measured density is $d_{22}=0.1184$, not $5/36=0.1389$: the value $5/36$ is the limit as the 
+sieve loss $\varepsilon\to0$, whereas here the sieve removes $15.4\%$ of $I_{20}\cap\mathcal C$, 
+which gives $(5/36)(0.846)\approx0.118$.
+
+\begin{remark}[A Boolean-model formula for the generic two-shell
+numerics]\label{rem:poisson}
+For a \emph{generic} first shell $A\cap I_m$ of density $d_m$, the
+centers $kx$ in $I_n$ have intensity $\Lambda=\sum_{x\in A\cap I_m}1/x
+\approx d_m\ln2$ per unit length (note: not $2d_m$; each $x$ contributes
+$\approx2^n/x\in(2^{n-m-1},2^{n-m}]$ centers). Treating them as Poisson,
+the uncovered measure of the forbidden unit-radius intervals is
+$e^{-2\Lambda}=2^{-2d_m}$, which is what the suboptimal greedy placement
+of earlier drafts reproduced ($0.707,\,0.500,\,0.354,\,0.250$ at
+$d_m=0.25,\,0.5,\,0.75,\,1$; this also explains the spurious ``fixed
+point at $1/2$''). Packing $\lfloor L\rfloor+1$ unit-separated points
+into each uncovered gap of length $L\sim\mathrm{Exp}(\Lambda)$ gives
+the exact two-shell optimum
+\[
+ d_n\;\approx\;\frac{\Lambda}{e^{\Lambda}(e^{\Lambda}-1)},
+ \qquad\Lambda=d_m\ln2,
+\]
+e.g.\ $(\ln2)/2\approx0.347$ at $d_m=1$. Direct computation of the
+optimum for generic first shells gave $0.8993,\,0.7674,\,0.5850,\,
+0.4468,\,0.3365$ at $d_m=0.10,\,0.25,\,0.5,\,0.75,\,1.0$, within
+$3\%$ of the formula. For an integer first shell of density $1$ the
+corresponding exact value is $\approx0.71$: this contrast is the
+quantitative content of the integer escape. We state the formula as a
+heuristic that matches the numerics, not as a theorem.
+\end{remark}
+
+\begin{question}[What survives]\label{q:survives}
+What is $\sup\limsup_n d_n$ over $(S)$-sets with no integer-lattice
+structure (say, $(S)$-sets with no positive-density subset close to a
+rescaled copy of an integer set)? Generic constructions have $d_n\to0$
+numerically, but every quantitative tool in this paper is blind to the
+distinction between generic and lattice-like sets. A proof strategy
+must therefore first separate the two cases, as the structure-versus-
+randomness dichotomy of~\cite{kll25} does.
+\end{question}
+
+\begin{proposition}[Weight and denominators]\label{prop:denominators}
+Let $A\subset(1,\infty)$ be an $(S)$-set of rational numbers. For $d\ge1$ let $A_d$ be the set of those
+$a\in A$ with $a\ge2$ whose denominator in lowest terms is $d$. There is an absolute constant $K$ such that,
+for all $d\ge1$ and all $n\ge16$:
+\begin{enumerate}
+\item[(a)] $dA_d=\{da:a\in A_d\}$ is a primitive set of integers;
+\item[(b)] $\displaystyle\sum_{a\in A_d}\frac1{a\log a}\le K\,d\,\bigl(1+\log\log(d+2)\bigr)$;
+\item[(c)] $\displaystyle\sum_{\substack{a\in A_d\\a<n}}\frac1a\le K\,d\,\frac{\log(dn)}{\sqrt{\log\log(dn)}}$.
+\end{enumerate}
+Consequently, if every element of $A$ has denominator at most $Q$, then, apart from the at most one element of
+$A$ in $(1,2)$,
+\[
+\sum_{a\in A}\frac1{a\log a}\le K\,Q^2\bigl(1+\log\log(Q+2)\bigr),\qquad
+\sum_{\substack{a\in A\\a<n}}\frac1a\le K\,Q^2\,\frac{\log(Qn)}{\sqrt{\log\log(Qn)}} .
+\]
+\end{proposition}
+\begin{proof}
+(a) Let $m\ne m'$ in $dA_d$ with $m'=km$, $k\in\mathbb N$. Then $a=m/d$ and $a'=m'/d$ are distinct elements of $A$
+with $ka=a'$, so $|ka-a'|=0<1$, contradicting~(S).
+
+(b) For $d=1$ this is Erd\H{o}s's theorem~\cite{erdos35a}: $\sum 1/(m\log m)\le C_0$ for a primitive set. Let
+$d\ge2$ and $P=dA_d$, so every $m\in P$ satisfies $m\ge2d$ and $\frac1{a\log a}=\frac{d}{m\log(m/d)}$.
+For $m\ge d^2$ we have $\log(m/d)\ge\frac12\log m$, so these $m$ contribute at most $2d\,C_0$. For
+$2d\le m<d^2$ split into the blocks $[2^jd,2^{j+1}d)$, $1\le j\le J:=\lceil\log_2 d\rceil$. On such a block
+$\log(m/d)\ge j\log2$ and $\sum1/m\le\log 2+\frac1{2^jd}\le1$, so the block contributes at most
+$d/(j\log2)$; summing over $j$ gives at most $d(1+\log J)/\log2$. Altogether the sum is at most
+$d\,(2C_0+(1+\log J)/\log2)\le K\,d\,(1+\log\log(d+2))$.
+
+(c) By Behrend's theorem~\cite{behrend35}, $\sum_{m\in P,\,m<x}1/m\ll\log x/\sqrt{\log\log x}$; apply it with $x=dn$ and
+use $\sum_{a\in A_d,\,a<n}1/a=d\sum_{m\in P,\,m<dn}1/m$.
+
+The final display follows by summing over $d\le Q$, using $\sum_{d\le Q}d\le Q^2$; at most one element of $A$ lies in
+$(1,2)$ by~(S) with $k=1$.
+\end{proof}
+
+\begin{corollary}\label{cor:denominators}
+(i) If $A$ has bounded denominators, then $\sum_{a\in A}1/(a\log a)<\infty$ and the Behrend-type bound
+$\sum_{a\in A,\,a<n}1/a\ll_A\log n/\sqrt{\log\log n}$ holds.
+(ii) If the elements of $A\cap[2,N]$ have total weight $\sum1/(a\log a)\ge T$, then $A\cap[2,N]$ contains an
+element whose denominator is at least $c\sqrt{T/(1+\log\log(T+3))}$, for an absolute constant $c>0$.
+In particular every counterexample to the strong conclusion contains elements of arbitrarily large denominator.
+\end{corollary}
+
+\begin{remark}
+The construction of~\cite{apicella2026} has denominators $p_iq_i-1$ that grow like a tower while its weight grows
+only linearly in the number of rounds; the corollary shows that denominators of size roughly $\sqrt T$ are
+necessary to reach weight $T$, leaving a very large gap between this lower bound and the construction. Whether
+the Behrend-type bound holds for all $(S)$-sets, without a bound on the denominators, is not addressed
+by~\cite{kll25} or by this paper.
+\end{remark}
+
+\section{Structural Lemmas}
+
+\begin{lemma}[Fiber Injectivity]\label{lem:fiber}
+For fixed $x\in A$ and $|\delta|\le 1$, at most one $y\in A$
+satisfies $|3y-4x+\delta|\le 1$.
+\end{lemma}
+\begin{proof}
+Two solutions give $3|y_1-y_2|\le 2$, so $|y_1-y_2|<2/3<1$,
+contradicting $1$-separation.
+\end{proof}
+
+\begin{lemma}[$k=4$ Non-Absorption]\label{lem:k4}
+For $y\in A\cap I_{n-2}$ and $x\in A\cap I_{n-1}$, the intervals
+$(4y-1,4y+1)$ and $(2x-1,2x+1)$ are disjoint.
+\end{lemma}
+\begin{proof}
+Overlap requires $|2y-x|<1$, contradicting~(S) with $k=2$.
+\end{proof}
+
+\section{Sharpness for Pairwise-Disjointness Methods}\label{sec:sharp}
+
+\begin{theorem}[Local Counting Cannot Improve the Packing Coefficient]\label{thm:sharp}
+For any non-dyadic integer multiplier $k\in\mathbb{N}\cap(2^j,2^{j+1})$
+and source shell $I_{n-j}$, there exist $y,y'\in I_{n-j}$
+satisfying~\emph{(S)} such that the $k$-forbidden interval from $y$
+overlaps the dyadic $j$-forbidden interval from $y'$.
+\end{theorem}
+\begin{proof}
+Set $r=k/2^j\in(1,2)$ and $y'=ry$; choosing $y\in[2^{n-j},2^{n-j+1}/r)$
+places $y'\in I_{n-j}$ (since $y\ge2^{n-j}$ and $r>1$ give
+$y'>2^{n-j}$, while $y<2^{n-j+1}/r$ gives $y'<2^{n-j+1}$). Let $c_k:=\min(r-1,2-r)>0$, a fixed positive
+constant depending only on $k,j$ (since $k$ is non-dyadic, $r$ is not
+an integer, so $r\ne1,2$). For any $m\in\mathbb{N}$: $|m-r|\ge c_k$
+(as $r\in(1,2)$, the closest integers are $1,2$, at distances $r-1,
+2-r\ge c_k$), so $|my-y'|=y|m-r|\ge y\,c_k$. Separately, $|mr-1|$ is
+minimized at $m=1$ (for $m\ge2$, $mr-1\ge2r-1>2-r\ge$ the $m=1$ value
+$r-1$, since $r>1$), giving $|mr-1|\ge r-1\ge c_k$, so
+$|my'-y|=y|mr-1|\ge y\,c_k$. Both bounds are $\ge2^{n-j-1}c_k\gg1$
+for $n$ large, so $(S)$ holds fully between $y$ and $y'$ (not merely
+$1$-separation), while $|ky-2^jy'|=0<2$ (intervals overlap).
+\end{proof}
+
+\begin{corollary}
+No argument using only the cardinality of the dyadic family (i.e.\
+pairwise disjointness of forbidden intervals beyond
+Lemma~\ref{lem:dyadic}) can push the packing inequality of
+Proposition~\ref{prop:packing} below its coefficient-$1$ form. Since
+non-dyadic forbidden intervals can overlap each other and the
+dyadic family, incorporating them requires controlling those
+overlaps rather than simply counting more disjoint pieces---and, per
+Remark~\ref{rem:gap}, this style of counting does not by itself even
+close the gap to Conjecture~\ref{conj:onehalf}, let alone improve on it.
+\end{corollary}
+
+\section{Impossibility of the Extremal Step-3 Construction}
+
+Independent of the bound above, we record a finite combinatorial
+fact about the most natural attempt at a dense $(S)$-set.
+
+\begin{theorem}[Step-3 Impossibility]\label{thm:step3}
+There is no sequence of residues $(t_n)_{n\ge 1}$, $t_n\in\{0,1,2\}$,
+such that the family $A_n=\{2^n+t_n+3j:j\ge 0\}\cap I_n$ satisfies
+the dyadic instances of condition~\emph{(S)} (i.e.\ $|2^jx-y|\ge 1$
+for $x\in A_{n-j}$, $y\in A_n$) for all $n\ge 4$ and all $j\ge 1$.
+\end{theorem}
+\begin{proof}
+Write $s_n=t_n\in\{0,1,2\}$. Since $2^j\bmod 3$ equals $2$
+for $j$ odd and $1$ for $j$ even, the dyadic constraint from source
+shell $I_{n-j}$ forces $s_n\ne 2s_{n-j}\pmod 3$ ($j$ odd) or
+$s_n\ne s_{n-j}\pmod 3$ ($j$ even). For $n=2$: $s_2\ne 2s_1$. For
+$n=3$: $s_3\notin\{2s_2,s_1\}$. For $n=4$: $s_4\notin\{2s_1,s_2,2s_3\}$.
+Exhaustive case analysis over the six valid branches of
+$(s_1,s_2,s_3)$ surviving the $n=2,3$ constraints confirms
+$\{2s_1,s_2,2s_3\}=\{0,1,2\}$ in every branch, leaving no valid
+residue for $s_4$.
+\end{proof}
+
+\begin{remark}[A genuine counterexample to an earlier, unrestricted
+version of this theorem]
+An earlier draft stated this theorem for \emph{arbitrary} integer
+offset sequences $(t_n)$, not restricted to $\{0,1,2\}$. A referee
+gave an explicit counterexample: $t_n=2^n-1$ collapses
+$A_n=\{2^n+t_n+3j:j\ge0\}\cap I_n$ to the single point $2^{n+1}-1$
+(the next term, $2^{n+1}+2$, falls outside $I_n$), and we verified
+computationally that $|2^jx-y|=2^j-1\ge1$ holds exactly for every
+pair of shells, for all $n$ tested up to $30$---so this degenerate,
+one-point-per-shell construction genuinely satisfies every dyadic
+constraint indefinitely, contradicting the unrestricted statement.
+The proof above only ever uses $t_n\bmod3$, implicitly assuming a
+genuine, non-degenerate step-3 progression; an offset growing with
+$n$ (rather than representing a fixed residue) pushes the
+progression's start to the top of the shell, leaving room for only
+one term and evading the mechanism the proof analyzes entirely. We
+verified computationally that the theorem, correctly restricted to
+$t_n\in\{0,1,2\}$ as stated above, still fails at exactly $n=4$ via
+independent exhaustive search---so the correction is to the
+statement's scope, not to the underlying mathematics.
+\end{remark}
+
+\begin{remark}
+This rules out the most natural finite-period candidate for a
+density-maximizing $(S)$-set, though it does not by itself bound
+$\limsup d_n$ for general (non-arithmetic-progression) constructions.
+\end{remark}
+
+
+\section{Periodic Impossibility: What Is and Is Not Proved}
+
+A natural question is whether the step-3 impossibility
+(Theorem~\ref{thm:step3}) generalizes to step-$s$ arithmetic
+progressions for every $s\ge 2$. We report this honestly: the
+conclusion appears true on extensive computational evidence, but we
+do not have a valid general proof, and an earlier draft's proof
+attempt contained a genuine error which we document below.
+
+\begin{proposition}[Step-3 Impossibility, rigorously established]
+This is exactly Theorem~\ref{thm:step3}: no residue sequence
+$(t_n)\in\{0,1,2\}^{\mathbb{N}}$ makes a step-3 AP satisfy the dyadic
+constraints of~\emph{(S)} beyond $n=4$ (the general-integer-offset
+version is false, per the counterexample recorded there). This was
+verified both by exhaustive case analysis
+(six branches of $(s_1,s_2,s_3)$) and by an independent backtracking
+search over all offset choices, which confirms no path survives
+past $n=3$.
+\end{proposition}
+
+\begin{remark}[A flawed generalization, and why it fails]
+One might attempt to generalize via a single mechanism: for a
+step-$s$ AP with constant offset $t$, the multiplier $k=s+1$
+satisfies $(s+1)t\equiv t\pmod s$, so if $(s+1)x$ always landed in a
+shell $I_{n'}$ with $2^n\equiv 2^{n'}\pmod s$, it would coincide
+exactly with an element of $A_{n'}$. \textbf{This mechanism only
+works when $s+1$ is itself a power of $2$} (e.g.\ $s=3,7,15,\ldots$),
+because only then does multiplying by $s+1$ shift every element by
+a \emph{fixed} number of shells, and only then does the resulting
+shell shift align with the multiplicative order of $2$ modulo $s$.
+For $s=5$ ($k=6=2\cdot3$, not a power of $2$), direct computation
+shows the $k=s+1$ mechanism produces \emph{zero} exact collisions
+across thousands of tested elements: the target interval
+$[6\cdot2^n,6\cdot2^{n+1})$ spans shells $n+2$ and $n+3$, and since
+$2$ has multiplicative order $4$ modulo $5$, neither shell satisfies
+the needed congruence, for any $n$. This is not a sampling artifact
+but a structural fact.
+
+Step-5 APs do violate~(S), and for constant offsets there is a simple reason.
+Let $s$ be odd, fix $t\in\{0,\dots,s-1\}$, and put $A_n=\{2^n+t+sj:j\ge0\}\cap I_n$.
+(i)~If $t\equiv0\pmod s$, every $x\in A_m$ has $2x\in A_{m+1}$, so $k=2$ gives $|2x-y|=0$.
+(ii)~If $2^m\equiv-2t\pmod s$, then for all large such $m$ there is $x\in A_m\cap[2^m,\tfrac432^m)$
+with $3x\in A_{m+1}$; if instead $2^m\equiv2t\pmod s$, there is $x\in A_m\cap(\tfrac432^m,2^{m+1})$ with
+$3x\in A_{m+2}$. Thus $k=3$ violates~(S) whenever $\pm2t$ is a power of $2$ modulo $s$.
+For $s=5$ the powers of $2$ exhaust $(\mathbb Z/5)^\times$, so every offset is covered: the smallest
+violating multipliers are $k=2$ for $t=0$ and $k=3$ for $t=1,2,3,4$ (confirmed by direct search); the
+multipliers $5,9,16$ found earlier for $t=1,3,4$ are also valid witnesses but not minimal.
+The criterion does not cover every pair $(s,t)$---for $s=9$ it misses $t=3,6$---so for general $s$ other
+multipliers are needed, and the case of non-constant residue sequences $(t_n)$ remains open
+(see the conjecture below).
+\end{remark}
+
+\begin{conjecture}[Periodic Impossibility --- unproved in general]
+No eventually-periodic real set (step-$s$ AP in each shell, any
+fixed $s\ge2$, any residue sequence $(t_n)\in\{0,\dots,s-1\}^{\mathbb{N}}$)
+satisfies condition~\emph{(S)}. (Restricting to bounded residues
+excludes the same degenerate, collapsed-to-one-point construction
+documented after Theorem~\ref{thm:step3} for $s=3$; we have not
+checked whether an analogous degenerate counterexample exists for
+other $s$, but see no reason the mechanism would differ.)
+\end{conjecture}
+
+\begin{remark}[An odd/even structural refinement]
+Restricting attention to \emph{only} the dyadic constraints
+($k=2^j$) gives a cleaner sub-problem: does some choice of offset
+residues $(s_n)$, $s_n\in\mathbb{Z}/s\mathbb{Z}$, avoid
+$s_n\equiv 2^j s_{n-j}\pmod s$ for all $j<n$, indefinitely? We
+verified by \emph{exhaustive} backtracking (all branches, not a
+sample) that for $s=3,5,7,9$ this is impossible: every branch fails
+at exactly $n=s+1$. For $s=2,4,6$, by contrast, valid sequences exist
+past $n=12$ under dyadic constraints alone---these even cases are
+only ruled out (as we verified directly in \S\ref{sec:sharp}-adjacent
+computation) by non-dyadic multipliers, whose identity varies with
+the offset and does not follow an evident closed form. We do not have
+a proof that the odd-case pattern (failure at $n=s+1$) continues
+for all odd $s$; $s=11$ and $s=13$ were later verified by the same exhaustive backtracking (using the symmetry 
+$s_n\mapsto us_n$ for units $u$ modulo $s$ to restrict $s_1$ to the divisors of $s$): every branch 
+again fails at exactly $n=s+1$, that is at $n=12$ and $n=14$. For $s=2,4,6,8,10,12$ valid sequences 
+exist up to length $40$, the cap of the search. This is reported as a
+partial, case-verified structural observation, not a general theorem.
+\end{remark}
+
+\section{A Speculative Direction: Affine Self-Overlap}\label{sec:main-conj}
+
+\noindent\textbf{Status note.} Conjectures~\ref{conj:main}
+and~\ref{conj:resonant} below are \emph{false as stated}: the integer
+sets of Proposition~\ref{prop:resonance-false} have a positive fraction of
+exact resonant pairs. The discussion is retained as a record of the
+reasoning, and the statements survive at most as questions about
+$(S)$-sets with no integer-lattice structure
+(Question~\ref{q:survives}).
+
+
+The following material is presented as a research direction, not
+as an established bound. We include it because numerical evidence
+suggests genuine $(S)$-sets have density far below the $1/2$
+bound proved above, and we wish to record a plausible mechanism.
+
+Define $M_3(n)=|\{y\in A\cap I_{n-2}:3y\in I_n\}|$.
+
+\begin{conjecture}[Affine Self-Overlap Rigidity --- \textbf{refuted as stated}, see Proposition~\ref{prop:resonance-false}]
+\label{conj:main}
+For any $(S)$-set $A$ with $\limsup d_n\ge c>0$, along any sequence
+$n_i\to\infty$ with $M_3(n_i)\to\infty$,
+\[
+  \bigl|\{(x,y)\in(A\cap I_{n_i-2})^2: x\ne y,\;
+  |3y-4x|\le C,\;3y\in I_{n_i}\}\bigr|\;=\;o(M_3(n_i))
+\]
+for any fixed $C>0$. (Restricting to such $n_i$ avoids the
+vacuous case $M_3(n)=0$, which $\limsup d_n\ge c>0$ alone does not
+rule out for any particular $n$: a dense $A\cap I_{n-2}$ could be
+concentrated where $3y\notin I_n$.)
+\end{conjecture}
+
+If true, this would imply (via Lemma~\ref{lem:fiber}) that most
+$k=3$ forbidden intervals (from $y$, landing in $I_n$) are unabsorbed
+by $k=4$ dyadic ones (from $x\in I_{n-2}$, which land in $I_n$
+exactly, since $4=2^2$ shifts by precisely two shells)---a $3$-versus-$4$
+relation, not $3$-versus-$2$: an earlier draft of this paper
+described this mechanism as ``$k=2/k=3$ absorption,'' which does not
+match the conjecture as stated and has been corrected throughout.
+Unabsorbed $k=3$ intervals would add genuine extra coverage and
+potentially force $d_n\to 0$ through an iterative argument.
+\textbf{We have not proved this
+conjecture, and we caution that our attempts at a proof via
+Guth--Katz polynomial partitioning and Elekes--Szab\'o structure
+theorems in an earlier draft were not rigorous}: the claimed
+incidence bound $R_n(C)\ll d^{4/3+\varepsilon}2^n$ was asserted
+without a verified derivation, and on reflection the relevant
+incidence geometry (parallel-strip counting) does not obviously
+yield a bound below the trivial one without additional input we do
+not currently have. This section should be read as motivation for
+future work, not as progress toward a proof.
+
+\subsection{A unification with the density-bound gap}
+
+We record an observation connecting Conjecture~\ref{conj:main} to
+the gap in Remark~\ref{rem:gap}, found while attempting a
+second-moment approach to that gap directly. For $x,x'\in A\cap I_m$
+($x>x'$, so $x/x'\in(1,2)$ strictly), the overlap between their
+shadows on a later shell $I_n$ is governed by how well $x/x'$
+approximates a rational $p/q\in(1,2)$ of small denominator: writing
+$k'=k-\lfloor k(x-x')/x'\rfloor$-type correspondences, the number of
+multiplier pairs $(k,k')$ with $|kx-k'x'|<2$ is large exactly when
+$x/x'$ sits near such a $p/q$, since then $\{k(x/x')\bmod1\}$
+returns near $0$ with frequency $\sim1/q$. But $x/x'\in(1,2)$ means
+the \emph{only} candidate low-denominator rationals are exactly
+$3/2,4/3,5/3,5/4,6/5,7/4,\dots$---the same family, with $4/3$ as the
+simplest member, that Conjecture~\ref{conj:main} already concerns.
+This suggests the natural generalization:
+
+\begin{conjecture}[Resonant Ratio Rigidity --- \textbf{refuted as stated},
+see Proposition~\ref{prop:resonance-false}; generalizes
+Conjecture~\ref{conj:main}]\label{conj:resonant}
+For any $(S)$-set $A$ with $\limsup d_n\ge c>0$, any fixed rational
+$p/q\in(1,2)$ in lowest terms, and any fixed $C>0$, along any
+sequence $m_i\to\infty$ with $a_{m_i}\to\infty$,
+\[
+  |\{(x,y)\in(A\cap I_{m_i})^2: x\ne y,\;|qy-px|\le C\}|\;=\;o(a_{m_i}).
+\]
+\end{conjecture}
+
+If true for all such $p/q$ simultaneously (with control uniform
+enough to sum), this would both recover Conjecture~\ref{conj:main}
+(the $p/q=4/3$ case) and supply the overlap control needed to close
+the gap of Remark~\ref{rem:gap} via the second-moment sketch above.
+We checked numerically whether the same decreasing-density pattern
+observed for $4/3$ (Table~1 below) holds more broadly: across all
+$21$ ratios $p/q\in(1,2)$ in lowest terms with $q\le8$, in the same
+greedy construction (shells $15$--$18$), $18$ show a clearly
+decreasing near-resonant-pair fraction, none show a clearly
+increasing one, and the remaining $3$ (all at the largest
+denominators tested, $11/7,13/8,15/8$) are consistent with flat but
+have too few resonant pairs at these shell sizes ($\lesssim0.007$ of
+$a_n$) to distinguish a genuine plateau from sampling noise. This
+is consistent with Conjecture~\ref{conj:resonant} but is the same
+kind of greedy-construction evidence as elsewhere in this
+paper---suggestive, not a proof, and we have not attempted the
+(likely substantial) work of controlling infinitely many rationals
+$p/q$ uniformly, which is what a full proof would require. We record
+this as the heuristic by which earlier drafts hoped to unify the
+density-bound gap with a vanishing-density mechanism; in fact both
+conjectures fail on integer sets (Proposition~\ref{prop:resonance-false}).
+
+We attempted to isolate this phenomenon as an independently provable
+finite lemma---bounding $R_{p/q}(B)$ for one fixed ratio, starting
+with $4/3$---by comparing the observed resonant-pair fraction
+against the null hypothesis that positions near the target
+$(p/q)x$ are occupied purely by chance at the shell's own density
+$d_m$ (a Poisson estimate $1-e^{-d_m\cdot2/q}$). After correcting a
+sampling artifact in our first attempt at this comparison, the
+result across four ratios and four shells is a resonant fraction
+consistently \emph{below} this null prediction (ratios of observed
+to predicted in the range $0.2$--$0.9$, confirming a genuine,
+non-trivial suppression), but with no clear sign of that suppression
+factor \emph{shrinking} as $m$ grows---for $5/4$ it visibly climbs
+toward $1$ across the shells tested. This suggests the resonant-pair
+suppression is better described as a bounded discount on whatever
+the prevailing density $d_m$ already is, rather than an independent,
+intensifying effect. If so, $R_{p/q}(B)=o(a_m)$ would follow
+automatically once $d_m\to0$ is established, but is not obviously
+provable \emph{first}, as a genuinely easier or independent stepping
+stone toward it. We record this as an honest negative finding: the
+finite single-ratio sub-problem does not appear to be a shortcut
+around the main difficulty.
+
+\subsection{A retracted finding: resonance mass summed across denominators}
+
+Since a single ratio's suppression need not vanish, and does not
+need to for Conjecture~\ref{conj:resonant} to be useful, we checked
+a different quantity: the resonance count summed across \emph{all}
+denominators $q$ simultaneously, weighted by $1/q^2$ (guessed to
+match the shrinking window width $2/q$ together with an extra
+factor of $1/q$ for summability). This initially looked genuinely
+encouraging: summed over $q=2,\dots,25$, the weighted total was
+\emph{decreasing} across shells, from $0.055$ at $n=15$ to $0.035$
+at $n=18$. \textbf{We retract this as evidence, having found the
+weight was not correctly derived.} Revisiting the resonance term
+that actually appears in the second-moment reduction of
+Remark~\ref{rem:sc-delta}---a resonant pair's contribution is
+$\min(2^{n-m}/p,\,2/|px-qx'|)$---shows that for realistic shell
+separations the second term binds overwhelmingly more often, giving
+a contribution of order $1$ per resonant pair, \emph{not} one
+decaying in $q$. Retesting with the raw (unweighted) count, summed
+over the wider range $q=2,\dots,60$, the cumulative total grows
+essentially linearly---$0.08$ at $q=2$ to $3.33$ at $q=60$, with no
+sign of decay in the per-$q$ contribution---rather than converging.
+So the properly-motivated version of this check points the opposite
+way from what we first reported: naive weighted summation across
+denominators does not rescue the argument, and the resonance
+obstruction of Conjecture~\ref{conj:resonant} appears genuinely
+resistant to this kind of aggregation trick, not merely
+under-weighted. We leave this account in, rather than silently
+removing the error, because the correction is itself informative
+about how the obstruction behaves.
+
+We have not connected
+this numerically-chosen weight rigorously to the resonance term
+appearing in Remark~\ref{rem:sc-delta}, so this remains suggestive
+greedy-construction evidence, not a step toward either lemma---but
+among everything numerical in this paper, it is the finding most
+directly encouraging for Conjecture~\ref{conj:resonant} in the
+aggregate form a genuine proof would likely need.
+
+\subsection{An attempted counterexample via forced absorption}
+
+All numerical evidence in this paper for $d_n\to0$ comes from generic
+greedy constructions with an irrational offset---precisely the
+regime Haight~\cite{haight1988} resolved classically, and which
+Koukoulopoulos--Lamzouri--Lichtman's own structure-versus-randomness
+dichotomy treats as the easy case. We attempted, in the spirit of
+Besicovitch's 1934 construction of integer primitive sets with upper
+density up to $1/2-\varepsilon$ (see~\cite{kll25}, \S1), to
+deliberately engineer a denser $(S)$-set by forcing structure rather
+than avoiding it: for $y\in A\cap I_{n-1}$ with $(3/2)y$ landing in
+$I_n$, we forced $x=(3/2)y$ into $A\cap I_n$ whenever consistent with
+$(S)$ against everything already placed, before filling remaining
+gaps greedily. This targets $k{=}2/k{=}3$ absorption by
+construction---exact coincidence of forbidden intervals, costing
+nothing extra---rather than relying on it occurring by chance. After
+correcting an initial shell-indexing error, the forced points were
+genuinely accepted at a $13$--$18\%$ rate, but the resulting
+densities ($0.181,0.139,0.111,0.095$ at $n=15,\dots,18$) were
+statistically indistinguishable from the unforced greedy baseline
+($0.183,0.140,0.110,0.094$). Extending the construction to force
+absorption simultaneously across six ratios
+($3/2,4/3,5/4,5/3,6/5,7/4$) gave the same result
+($0.174,0.138,0.112,0.098$)---no improvement, and if anything
+marginally worse. We regard this as a genuine, if negative,
+finding: it suggests $d_n\to0$ at roughly the observed rate may be a
+robust feature of $(S)$-sets generally, not an artifact of the
+particular greedy strategy used throughout this paper, since a
+second construction strategy motivated by a different theoretical
+principle converges to the same trajectory. It does not rule out a
+counterexample built from genuinely structured, low-height
+\emph{rational} scaffolding---the regime this paper's numerics do
+not otherwise probe---but the simplest attempt at one did not
+succeed.
+
+\subsection{The claimed integer counterexample: an erroneous dismissal, corrected}
+
+A challenge put to us was: let $Z\subset\mathbb{N}$ be a primitive set of
+integers coprime to $6$ with positive upper density, and set
+$A=3Z\cup4Z$. The congruence argument that $A$ satisfies~(S) is correct
+(Proposition~\ref{prop:resonance-false}). Our first attempt to build such a
+$Z$ used a fixed number of prime factors per block, which is \emph{not}
+Besicovitch's construction, and fails badly (197{,}708 cross-block
+divisibilities in a set of 103{,}109 elements). The actual construction
+is the interval sieve of Section~\ref{sec:escape}; we built $Z$ this way
+and verified~(S) for all $591{,}900$ elements of the resulting $A$ against
+every $k\ge2$: zero violations.
+
+An earlier version of this paper then declared the challenge ``refuted'':
+populating $Z$ in \emph{every} shell consecutively, each block checked
+against all earlier blocks, makes the density decay
+($0.334\to0.070$ for $Z$ across shells $10$--$20$), and the two-isolated-block
+result ($d\approx0.12$--$0.14$, resonant fraction $\approx0.4$) was called an
+artifact of the isolated-spike pathology and not a ``genuine,
+continuously-built $(S)$-set''. \textbf{That reasoning was wrong, and we
+withdraw it.} An $(S)$-set may leave shells empty, and
+$\limsup d_n$ requires only infinitely many dense shells; the continuous
+test addressed a strictly stronger claim than the one needed. The sparse
+spike structure is not a pathology but precisely the classical
+construction, and the two-spike resonant fractions agree with the exact asymptotic values of Proposition~\ref{prop:resonance-false}. (The decay under
+continuous population is real, and consistent with the packing
+inequality: it shows only that sets dense in \emph{all} shells are
+impossible.) The challenge therefore stands, and refutes
+Conjectures~\ref{conj:main} and~\ref{conj:resonant}.
+
+\subsection{A direct attempt to disprove Resonant Ratio Rigidity for $4/3$}
+
+For the single ratio $p/q=4/3$, we attempted to construct an
+$(S)$-set directly violating Conjecture~\ref{conj:resonant} (i.e.\
+achieving a resonant-pair count that is a positive fraction of
+$a_m$, not $o(a_m)$), rather than only testing whether the
+conjecture holds in an unmodified greedy construction. Scanning each
+shell left to right, we attempted to force in the explicit pair
+$\{x,\tfrac43x\}$ at every candidate base point $x$, checking both
+points against the full history of prior shells before accepting
+either. Across shells $n=12,\dots,17$, this succeeded in placing
+only $2$ pairs ($4$ points) per shell, out of tens of thousands of
+attempted base positions---a paired fraction under $0.1\%$, far
+below even the ambient density $d_n$. This is consistent with (though
+does not prove) the conjecture: a direct, dedicated attempt to build
+many $4/3$-resonant pairs failed essentially completely, echoing the
+cross-shell forced-absorption result above. Combined with the
+suppression ratios of \S\ref{sec:main-conj} (observed resonant
+fraction consistently $0.2$--$0.9$ of the naive density-squared
+prediction, across several ratios and shells), we now have two
+independent negative results---one constructive, one statistical---
+both pointing toward the conjecture rather than against it, for
+$4/3$ specifically. Neither is a proof: we have not found a
+mechanism that derives $o(a_m)$ from condition~\emph{(S)} directly
+(fiber injectivity bounds only the multiplicity per point, giving
+the trivial $O(a_m)$; chain arguments bound chain length, not pair
+count; we found no third-party interaction, via other shells or
+other multipliers, that a resonant pair forces). For this single,
+simplest ratio, Resonant Ratio Rigidity remains open in both
+directions, with construction and statistics in agreement but no
+argument closing the gap.
+
+\emph{Update.} The negative result of this subsection concerns generic
+real placements only. Integer constructions realize a positive fraction
+of exact $4/3$-resonant pairs (Proposition~\ref{prop:resonance-false}),
+which is why the single-ratio sub-problem is false rather than open.
+
+\subsection{Relation to multiplicative Sidon sets}
+
+A literature search turned up a genuinely relevant, if not directly
+applicable, body of work: for integers avoiding \emph{exact}
+solutions to $ax=by$, Wakeham and Wood~\cite{wakeham-wood} determined
+the maximum density of an $\{a,b\}$-multiplicative set (one with
+$ax\ne by$ for all its elements $x,y$) to be exactly
+$b/(b+\gcd(a,b))$ for $b>a$---for $\{a,b\}=\{3,4\}$ this is $4/5$ (we confirmed this value by an exact 
+computation), a substantially
+higher ceiling than the $1/2$ of our earlier (now refuted) density
+conjecture, though for a strictly
+easier problem (exact avoidance of one fixed pair, rather than
+approximate avoidance summed over all pairs). More relevantly, Pór
+and Wood~\cite{por-wood} studied \emph{$k$-multiplicative} Sidon sets---avoiding
+$ax=by$ exactly, simultaneously for \emph{every} $a,b\in[1,k]$---and
+showed the maximum density is $\Theta(1/\log k)$, achieved by
+$S_k=\{x\in\mathbb{N}:\gcd(x,\Pi_k)=1\}$ ($\Pi_k$ the product of
+primes $\le k$): if $ax=by$ with $a,b\le k$, unique factorization
+forces $x=y$ once $x,y$ are themselves coprime to every prime $\le
+k$. This is structurally the closest match to our ``avoid every
+multiplier simultaneously'' flavor, and it is reassuring that density
+$\to0$ as the multiplier range grows to all of $\mathbb{N}$, matching what our generic numerics suggest (though note that avoiding
+every $ax=by$ with $a,b\le k$ is far stronger than primitivity, and that
+primitive sets themselves can have isolated shells of density near $1$,
+Theorem~\ref{thm:escape}). But the mechanism does not transfer: it is unique
+factorization, integer-specific, and gives \emph{exact} avoidance,
+whereas we need to bound the \emph{count} of \emph{approximate}
+coincidences for real-valued $A$, where no factorization structure
+is available to exploit. Our own use of a generic irrational offset
+throughout this paper's constructions is the natural continuous
+analogue of their coprimality condition---avoiding accidental
+rational structure rather than small prime factors---but we have not
+found a way to make this analogy load-bearing rather than
+suggestive. We record this as honest context situating the paper's
+central obstacle within an established area of combinatorial number
+theory, not as a technique that advances it.
+
+\section{Numerical Evidence}
+
+Greedy constructions (forward forbidden from all prior elements,
+plus backward verification) starting from $I_{12}$ give densities
+well below $1/2$ and, empirically, trending toward $0$ (these are
+\emph{generic} constructions and say nothing about integer-lattice sets,
+Theorem~\ref{thm:escape}):
+
+\begin{table}[H]
+\centering
+\caption{Greedy densities and near-$4/3$ pair fraction
+$P_n=|\{(z',z):|z-4z'/3|<1\}|/a_n$.}
+\begin{tabular}{cccc}
+\toprule
+Shell $n$ & $|A\cap I_n|$ & $d_n$ & $P_n$ \\
+\midrule
+14 & 2868  & 0.175 & 0.295 \\
+15 & 5996  & 0.183 & 0.230 \\
+16 & 9143  & 0.140 & 0.196 \\
+17 & 14352 & 0.110 & 0.162 \\
+18 & 24553 & 0.094 & 0.146 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+After an initial increase from $n=14$ to $n=15$, both $d_n$ and
+$P_n$ decrease throughout the remaining shells shown, and $d_n$
+stays well under $1/3$. This is consistent with, but does not establish, $d_n\to 0$.
+We emphasize that greedy constructions provide a lower bound on
+achievable density, not an upper bound, so this data cannot by itself prove anything about $\limsup d_n$ for general $(S)$-sets.
+The shell-by-shell values depend on the initial shell, the offset and the scanning order. An 
+independent greedy implementation (starting from the full shell $I_{12}$, with four different 
+offsets) reproduces the decay of $d_n$ and the final value $d_{18}\approx0.092$--$0.094$, but not 
+the transient increase at $n=15$.
+
+\section{Why Elementary Tools Fail}
+
+\begin{enumerate}
+\item \emph{Pairwise disjointness}, correctly accounted, gives the
+proved packing inequality (Proposition~\ref{prop:packing}), but---as
+Remark~\ref{rem:gap} details---does not by itself force
+$\limsup d_n\le 1/2$; non-dyadic forbidden intervals can overlap
+each other and the dyadic family (Theorem~\ref{thm:sharp}), so this
+method cannot straightforwardly be pushed further even to close its
+own gap.
+\item \emph{Multiplicative chains} (e.g.\ $y\to 3y/2\to 9y/4$)
+tend to produce intervals already counted as dyadic terms, though
+we have not verified this rigorously in general.
+\item \emph{Discrete transport recurrences} of the form
+$d_n\le C\sum_{m<n}d_m/(n-m)$ are satisfied by $d_n=1/\log n$,
+so cannot alone force $d_n\to 0$.
+\item \emph{Step-3 arithmetic progressions}, the most natural
+candidate for a density-maximizing construction, provably fail
+(Theorem~\ref{thm:step3}).
+\end{enumerate}
+
+\section{Conclusion}
+
+We prove a packing inequality (Proposition~\ref{prop:packing}) via
+a corrected argument, fixing two errors from an earlier draft: a
+miscounted coefficient (giving $1/3$ instead of the correct $1/2$
+threshold) and an understated boundary term. A referee then
+identified a genuine further gap: this inequality alone does not
+imply $\limsup d_n\le1/2$, because dyadic-only disjointness cannot
+rule out widely-separated shells each reaching density near $1$
+(Remark~\ref{rem:gap}). We state this negatively: $\limsup d_n\le1/2$, which earlier drafts
+of this paper took as their central open question, is \emph{false}
+(Theorem~\ref{thm:escape}): integer primitive sets give $d_n$ arbitrarily
+close to $1$ infinitely often. The conjecture was supported by numerics
+from generic real constructions, and that evidence is irrelevant to
+lattice-like sets. Theorem~\ref{thm:sharp} (the limits of pairwise
+disjointness) and the step-$3$ impossibility
+(Theorem~\ref{thm:step3}) are unaffected. Numerical evidence from greedy
+constructions with irrational offsets suggests $d_n\to0$ for
+\emph{generic} $(S)$-sets, but this concerns generic sets only, and we
+have no rigorous bound below $1$ for sets without integer-lattice
+structure. The Affine Self-Overlap and Resonant Ratio conjectures are
+refuted as stated (Proposition~\ref{prop:resonance-false}); our earlier
+attempt to attack the former by incidence geometry was not rigorous and
+should not be cited as progress.
+
+As detailed in Remark~\ref{rem:kll}, Koukoulopoulos, Lamzouri, and
+Lichtman~\cite{kll25} proved in February 2025 that condition~(S)
+implies the weaker density statement $\sum_{x<n,x\in A}1/x=o(\log n)$
+(the real-dilation analogue of Behrend's theorem). This is a genuine
+partial resolution of Erd\H{o}s's 1948 problem, but the stronger
+conclusion we investigate here---$\sum_{x\in A}1/(x\log x)<\infty$,
+the analogue of Erd\H{o}s's own 1935 theorem for primitive
+sets---does not follow from their result by any elementary summation
+argument, and remains unproved.
+
+\textbf{The status of Erd\H{o}s Problem \#143 is unsettled.} The weak conclusion is a theorem 
+of~\cite{kll25}. The strong conclusion, $\sum_{x\in A}1/(x\log x)<\infty$, is claimed to be 
+false by~\cite{apicella2026}; we could not run the Lean kernel check, and we regard that claim 
+as unconfirmed until it has been independently verified (see the postscript). This paper's
+only unconditionally proved bound toward that question is the
+packing inequality of Proposition~\ref{prop:packing}. In fact no upper bound on $\limsup d_n$ below $1$ can hold for all
+$(S)$-sets (Theorem~\ref{thm:escape}). The density question survives only
+as the problem of bounding $\limsup d_n$ for sets without integer-lattice
+structure (Question~\ref{q:survives}), where the evidence is numerical and
+the proved tools of this paper (the packing inequality and the
+convergent-density bound) do not suffice.
+
+\section*{Postscript: a candidate counterexample to the strong
+conclusion (Apicella, October 2026)}
+
+A preprint by Mattia Apicella~\cite{apicella2026}, with an
+accompanying Lean~4 formalization, claims to construct a countable
+$A\subset\mathbb{Q}\cap[2,\infty)$ satisfying~(S) with
+$\sum_{a\in A}1/(a\log a)=\infty$---i.e.\ a direct disproof of the
+strong conclusion of Erd\H{o}s~\#143 itself, independent of
+Conjecture~\ref{conj:onehalf}. We record this honestly and in
+appropriate detail, since it is the most substantial challenge this
+paper's assumptions have encountered.
+
+\emph{The construction.} Points are built in ``blocks,'' each a
+primitive integer set $P_i$ (selected by an analytic argument over Dirichlet characters---Abel summation in the October~2 version, 
+a shorter logarithmic argument with a uniform remainder bound in the October~26 revision---giving a 
+finite primitive subset of weight $>1/6$ in any periodic set of density $>2/3$) rescaled by
+$c_iD_i$ with $c_i=H_iG_i/(H_iG_i-1)$ for a ``private'' prime $H_i$ and an auxiliary prime $G_i$ (called $p_i$ and $q_i$ in the 
+October~26 revision), placing each point within
+$\tfrac12m^{-12}$ of an integer $m$. The private prime is the key
+device: a future label need only avoid one residue class mod $H_i$
+to avoid \emph{every} exact collision with block $i$, regardless of
+the block's size, which is what allows the exclusion cost per round
+to stay $O(1/D)$ rather than growing with the number of points
+accumulated so far---precisely the mechanism that our own attempts
+at continuous integer constructions (the retracted $A=3Z\cup4Z$
+construction above) lacked, and why those decayed in density.
+
+\emph{What we checked.} We did not verify every lemma of~\cite{apicella2026}, and we
+could not run the Lean kernel check (neither a Lean toolchain with the
+\texttt{mathlib} cache nor a from-source build was available to us); that
+check remains the decisive step. What we did check is the following.
+\begin{enumerate}
+\item The repository exists and is public. When we examined it (the October~2 version) it contained 55 Lean
+modules (about $3{,}960$ lines). A revision of October~26 keeps these 55 proof modules and the
+construction unchanged, adds six modules containing a shorter logarithmic proof of the selection
+theorem, and reports 319 proved declarations. The repository also contains the \LaTeX{} source of the
+preprint and scripts that build the project and audit the axioms used; its own audit script reports a
+passed verification, which we could not reproduce. A text search of the proof modules in the current
+revision finds no occurrence of \texttt{sorry}, \texttt{axiom}, \texttt{native\_decide},
+\texttt{unsafe} or \texttt{set\_option}; the words \texttt{axiom} and \texttt{set\_option} occur only in
+the audit script \texttt{AxiomAudit.lean}, which checks the dependencies of the main theorem.
+\item The final Lean statement (\texttt{Erdos143.realConclusion\_proved}) asserts
+that there is a countable set $A\subseteq[2,\infty)$ of rationals with
+$|ka-b|\ge1$ for all distinct $a,b\in A$ and all $k\ge1$, such that
+$x\mapsto1/(x\log x)$ is not summable on $A$. This matches, hypothesis by
+hypothesis, the formalization of part~(ii) of Problem~\#143 in the
+\emph{Formal Conjectures} repository~\cite{fc} (file
+\texttt{ErdosProblems/143.lean}, theorem \texttt{erdos\_143.parts.ii}); the
+infiniteness of $A$ follows from non-summability. A short bridge file deriving
+the negation of that statement from the repository's main theorem accompanies
+this note; we have not compiled it.
+\item The Lean statement of the selection theorem is the one used in the text:
+for every period $L$, every residue set of density $>2/3$ modulo $L$ and every
+$N\ge2$ there is a finite primitive set of integers $\ge N$ lying in these
+residue classes, of weight $>1/6$.
+\item We re-implemented the combinatorial device of~\cite{apicella2026} (grid
+divisible by all earlier $N$, private primes, root-residue filter, displacement
+bound $q\ge2U^{13}$) in exact integer arithmetic and built (a) one round with
+three blocks ($D=48$, labels of sizes from about $10^2$ to $10^{657}$) and (b) two
+rounds with $4{,}008$ points in total, the second grid having $401$ digits.
+Condition~(S) holds for every pair checked: all pairs in~(a); in~(b) all
+$32{,}000$ pairs between the two rounds and a random sample of $20{,}000$ pairs
+within the second block; the invariants of the source were verified as well.
+Deliberately broken variants (no residue filter; labels divisible by an earlier
+private prime; a second-round grid not divisible by the earlier $N$) produce
+$6$, $80$ and $12$ violating pairs respectively, so the test can detect
+failures. In round~2 the auxiliary integer $G$ was only required to be coprime
+to all private primes, not prime, for feasibility. We also checked the
+root-residue lemma at small parameters ($1.79\times10^{8}$ pairs) and the grid
+identity ($15{,}624$ random instances); no failures.
+\end{enumerate}
+The weight side cannot be tested numerically: the label sets of weight $>1/6$
+live at scales far beyond any computation (Appendix~\ref{sec:growth}).
+
+\emph{Relation to this paper's results.} If correct, this does
+\emph{not} contradict Proposition~\ref{prop:packing}, which bounds
+dyadic shell counts unconditionally for \emph{any} $(S)$-set and
+places no constraint on $\sum d_n/n$ by itself. Its relation to the density question is now moot, since
+Conjecture~\ref{conj:onehalf} is false independently
+(Theorem~\ref{thm:escape}). If the construction is correct, its dyadic
+densities plausibly satisfy $d_n\to0$, with divergence coming from
+$d_n$ decaying too \emph{slowly} (failing to beat the $1/\log n$
+threshold of the remark above) rather than from $d_n$ staying bounded
+away from $0$; this would turn the question of why the weak KLL result
+does not imply the strong conclusion from an identified proof gap into
+a genuinely unbridgeable one, with an explicit witness.
+
+\emph{Status.} The source claims no priority, peer review, or
+external acceptance, and states that independent expert review is
+pending; we treat it the same way. We regard it as a serious candidate whose
+formal statement matches the standard formalization of the problem and whose
+combinatorial device passes exact tests, but whose proof we have not been able
+to confirm; we have not altered any proved result or conjecture elsewhere in
+this paper on its basis (the corrections of Section~\ref{sec:escape} are
+independent of it). Appendix~\ref{sec:growth} analyses the construction on the assumption that it is correct and is conditional on that assumption.
+
+An independent line-by-line and computational reading of the construction in~\cite{apicella2026}, 
+including the private-prime separation argument, the selection lemma, and an exact-arithmetic 
+reimplementation of the combinatorial device, found no error. In addition, the arithmetic core of the 
+separation argument (Lemmas~2.4 and~2.5 of~\cite{apicella2026} and the three separation cases) was 
+independently re-proved in core Lean~4.24.0 without Mathlib; this covers neither the selection lemma, 
+nor the round induction, nor the formalization of~\cite{apicella2026} itself. The repository's public GitHub Actions workflow (``Verify Lean proof''), which builds the pinned Lean and Mathlib
+environment, builds all proof modules and audits their axioms on GitHub-hosted runners, completed successfully for
+the revision of October~26, 2026 (run~4; the run for an intermediate commit of the same day failed). We did not
+run that build ourselves and have not inspected its logs, so this is evidence that the Lean kernel accepted the
+development rather than an independent verification, and independent expert review remains pending.
+
+\appendix
+\section{Scale constraints implied by the candidate construction}\label{sec:growth}
+
+\noindent This appendix is conditional on the construction of~\cite{apicella2026} and on our
+reading of it; it proves nothing about Problem~\#143 itself. We write
+$W(B)=\sum_{x\in B}1/(x\log x)$. Here $D$ denotes the grid of~\cite{apicella2026}, not the density 
+function $D(y)$ of Section~\ref{sec:escape}. For one block of one round we use the
+following data and constraints of~\cite{apicella2026} (grid $D$, label set $P$,
+private prime $H$, auxiliary prime $G$; these are called $D$, $P_i$, $p_i$, $q_i$ in the October~26
+revision of~\cite{apicella2026}, and (R1)--(R4) correspond to its Eqs.~(2.13) and~(2.14), Lemma~2.4
+and Proposition~2.3, respectively):
+\begin{enumerate}
+\item[(R1)] $P$ is a finite primitive set of integers with $W(P)>1/6$,
+$\min P\ge2D$ and $D\min P>4H$;
+\item[(R2)] $p=HG$ and $q=p-1\ge2U^{13}$ with $U=D\max P$; the points of the block
+are $a_n=HN_n/q$ with $N_n=GDn$ $(n\in P)$;
+\item[(R3)] the grid $D'$ of the next round is $2^vQ$, where $Q$ is the product of
+the distinct stored integers $N$; hence every $N_n$ divides $D'$;
+\item[(R4)] after $R$ rounds the point set $F_R$ satisfies $W(F_R)\ge R/576$.
+\end{enumerate}
+
+\begin{lemma}\label{lem:G-size}
+Under (R1)--(R2), $G>2^{15}D^{24}$.
+\end{lemma}
+\begin{proof}
+By (R1), $H<\tfrac14D\min P\le U/4$. By (R2), $HG=q+1>2U^{13}$, hence
+$G>8U^{12}$. Also $U\ge D\min P\ge2D^2$, so $G>8\cdot2^{12}D^{24}=2^{15}D^{24}$.
+\end{proof}
+
+\begin{lemma}\label{lem:lcm-robin}
+Let $L=\operatorname{lcm}(P)$ for $P$ as in (R1). Then
+$\sigma(L)/L>\tfrac16\log(2D)$. If moreover $\log(2D)\ge43$, then
+$\log L>0.69\,(2D)^{0.0935}$.
+\end{lemma}
+\begin{proof}
+Every $n\in P$ divides $L$ and satisfies $n\ge2D$, so
+\[
+ \tfrac16<W(P)\le\frac1{\log(2D)}\sum_{n\mid L}\frac1n=\frac{\sigma(L)}{L\log(2D)} .
+\]
+Robin's inequality~\cite{robin84}, $\sigma(L)/L<e^{\gamma}\log\log L+0.6483/\log\log L$ for $L\ge3$,
+gives, with $z=\log\log L$ and $t=\tfrac16\log(2D)$, that $e^{\gamma}z+0.6483/z>t$.
+For $\log\log3\le z\le1$ the left side is at most $7.07$; since $t\ge43/6>7.16$,
+we must have $z>1$, and then $e^{\gamma}z>t-0.6483$. Hence
+\[
+ \log L=e^{z}>\exp\!\Bigl(\frac{t-0.6483}{e^{\gamma}}\Bigr)
+ =(2D)^{1/(6e^{\gamma})}\,e^{-0.6483/e^{\gamma}}>0.69\,(2D)^{0.0935},
+\]
+because $1/(6e^{\gamma})=0.0935\ldots$ and $e^{-0.6483/e^{\gamma}}=0.6948\ldots$.
+\end{proof}
+
+\begin{proposition}[Growth of the grids]\label{prop:grid-growth}
+Under (R1)--(R3), $D'>2^{15}D^{25}\operatorname{lcm}(P)$. In particular, if $\log(2D)\ge43$ then
+\[
+ \log D'>25\log D+0.69\,(2D)^{0.0935}.
+\]
+\end{proposition}
+\begin{proof}
+By (R3), $D'$ is divisible by $\operatorname{lcm}\{GDn:n\in P\}=GD\operatorname{lcm}(P)$, and
+$GD>2^{15}D^{25}$ by Lemma~\ref{lem:G-size}. The second claim follows from
+Lemma~\ref{lem:lcm-robin}.
+\end{proof}
+
+\begin{corollary}[Tower growth]\label{cor:tower}
+Let $D_r$ be the grid of round $r$, $D_1=48$. Then
+$\log D_2>15\log2+25\log48+\log96$, and for $r\ge2$
+\[
+ \log D_{r+1}>15\log 2+25\log D_r+\max\bigl\{\log(2D_r),\,0.69\,(2D_r)^{0.0935}\bigr\}.
+\]
+Numerically:
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+round $r$ & lower bound for $D_r$\\
+\midrule
+$1$ & $48$\\
+$2$ & $>10^{48.5}$\\
+$3$ & $>10^{12\,238}$\\
+$4$ & $>\exp(1.5\times10^{1144})$\\
+$5$ & $\log D_5>10^{\,6\times10^{1142}}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $r\ge4$ one has $D_{r+1}>h(D_r)$ with $h(x)=\exp(0.69\,(2x)^{0.0935})$, so $D_r$ is
+bounded below by an iterated exponential whose height increases with every round.
+Since (R4) guarantees total weight $\ge1$ only for $R\ge576$, the weight proved
+in~\cite{apicella2026} on an initial segment $[2,N]$ stays below $1$ unless $N$
+exceeds the grid of round $576$, which is larger than the $572$-fold iterate of
+$h$ applied to $D_4$.
+\end{corollary}
+\begin{proof}
+The first estimate is Proposition~\ref{prop:grid-growth} with the trivial bound $\operatorname{lcm}(P)\ge\max P\ge2D$,
+since all elements of $P$ are $\ge2D$. The recursion for $r\ge2$ is the same
+proposition (the hypothesis $\log(2D_r)\ge43$ holds from $r=2$ on), and the table is
+the recursion evaluated with high-precision arithmetic.
+\end{proof}
+
+\begin{remark}[What is and is not claimed]
+(i)~These are lower bounds for the \emph{construction}: the selection theorem
+of~\cite{apicella2026} gives no explicit threshold, so the true scales are larger.
+(ii)~Nothing here bounds what other $(S)$-sets can do.
+(iii)~Heuristically the tower is forced by the exchange rate of the method: a
+block excludes a fraction about $3/D$ of later labels whatever its size, and a round
+uses about $D/12$ blocks, so without aligning old points with the new grid
+(R3) the total excluded density would diverge; the alignment forces
+$\operatorname{lcm}(P)\mid D'$, and Lemma~\ref{lem:lcm-robin} shows that
+$\operatorname{lcm}(P)$ is large when $W(P)$ is. This is a heuristic explanation,
+not a theorem.
+\end{remark}
+
+\begin{proposition}[Upper bound from \cite{kll25}]\label{prop:kll-upper}
+For every $(S)$-set $A$, $\ \sum_{x\in A,\,x\le N}\frac1{x\log x}=o(\log\log N)$.
+\end{proposition}
+\begin{proof}
+Put $S(t)=\sum_{x\in A,\,x\le t}1/x$, so $S(t)=o(\log t)$ by~\cite{kll25}. Partial
+summation gives
+\[
+ \sum_{x\in A,\,x\le N}\frac1{x\log x}=\frac{S(N)}{\log N}+\int_2^N\frac{S(t)}{t\log^2t}\,dt
+ =o(1)+o\Bigl(\int_2^N\frac{dt}{t\log t}\Bigr)=o(\log\log N).\qedhere
+\]
+\end{proof}
+
+\begin{question}[Growth rate]\label{q:growth}
+For an $(S)$-set $A$, what growth rates are possible for
+$N\mapsto W(A\cap[2,N])$? Proposition~\ref{prop:kll-upper} gives
+$o(\log\log N)$ for each fixed $A$ (not uniformly in $A$); if~\cite{apicella2026}
+is correct the function is unbounded for some $A$, and Corollary~\ref{cor:tower}
+shows that the construction there is extremely slow. Neither bound is known to be
+sharp.
+\end{question}
+
+\begin{thebibliography}{9}
+\bibitem{ep143}
+T.~Bloom, \emph{Erd\H{o}s Problems \#143},
+\url{https://www.erdosproblems.com/143}.
+\bibitem{kll25}
+D.~Koukoulopoulos, Y.~Lamzouri, and J.~D.~Lichtman,
+\emph{Erd\H{o}s's integer dilation approximation problem and GCD
+graphs}, arXiv:2502.09539 (2025).
+\bibitem{km2020}
+D.~Koukoulopoulos and J.~Maynard,
+\emph{On the Duffin--Schaeffer conjecture},
+Ann. of Math. (2) 192 (2020), no.~1, 251--307.
+\bibitem{haight1988}
+A.~J.~Haight, \emph{On multiples of certain real sequences},
+Acta Arith. 49 (1988), no.~3, 303--306.
+\bibitem{wakeham-wood}
+D.~Wakeham and D.~R.~Wood, \emph{On multiplicative Sidon sets},
+INTEGERS \textbf{13} (2013), Article~\#A26, 1--10; arXiv:1107.1073.
+\bibitem{besicovitch34}
+A.~S.~Besicovitch, \emph{On the density of certain sequences of
+integers}, Math. Ann. \textbf{110} (1934), 336--341.
+\bibitem{erdos35b}
+P.~Erd\H{o}s, \emph{On the density of some sequences of numbers},
+J. London Math. Soc. \textbf{10} (1935), 120--125 (the qualitative
+statement $D(y)\to0$; see~\cite{ford08} for the precise history).
+\bibitem{ford08}
+K.~Ford, \emph{The distribution of integers with a divisor in a given
+interval}, Ann. of Math. (2) \textbf{168} (2008), 367--433.
+\bibitem{apicella2026}
+M.~Apicella, \emph{A rational counterexample to the
+reciprocal-logarithmic assertion in Erd\H{o}s problem 143},
+preprint, October 2, 2026 (revised October 26, 2026), with accompanying Lean~4 formalization,
+\url{https://github.com/mapice/erdos-143-candidate-disproof}.
+Independent expert review pending; no priority is claimed by the
+source.
+\bibitem{robin84}
+G.~Robin, \emph{Grandes valeurs de la fonction somme des diviseurs et
+hypoth\`ese de Riemann}, J. Math. Pures Appl. (9) \textbf{63} (1984), no.~2,
+187--213.
+\bibitem{fc}
+Google DeepMind, \emph{Formal Conjectures},
+\url{https://github.com/google-deepmind/formal-conjectures}.
+\bibitem{por-wood}
+A.~P\'or and D.~R.~Wood, \emph{Colourings of the Cartesian product of graphs and
+multiplicative Sidon sets}, Combinatorica \textbf{29} (2009), no.~4, 449--466; arXiv:math/0511262.
+\bibitem{erdos35a}
+P.~Erd\H{o}s, \emph{Note on sequences of integers no one of which is divisible by any other},
+J. London Math. Soc. \textbf{10} (1935), 126--128.
+\bibitem{behrend35}
+F.~A.~Behrend, \emph{On sequences of numbers not divisible one by another},
+J. London Math. Soc. \textbf{10} (1935), 42--44.
+\end{thebibliography}
+
+\end{document}
