@@ -1,0 +1,33 @@
+Core143.lean kernel check
+date: 2026-11-04T13:17Z
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+toolchain archive sha256 = value pinned in scripts/bootstrap.sh of mapice/erdos-143-candidate-disproof (b14f5e51...5bb5ec)
+Core143.lean sha256: c8aa04c4c8175da078fef705cfc7f13c7b1b9082542cb11f59409c20a2f4d915
+declarations (theorem/def/inductive/structure): 32; sorry occurrences: 0; Mathlib imports: 0
+
+--- lean Core143.lean output:
+'Core143.excluded_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core143.nonvanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core143.numerator_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core143.margin_over_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core143.separate_from_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core143.same_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core143.exceptional_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core143.blocks_per_round' depends on axioms: [propext, Quot.sound]
+'Core143.exceed_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core143.prev_round_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core143.same_round_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core143.reduce_hyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core143.prev_round_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core143.prev_round_separation_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core143.same_round_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core143.same_round_separation_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core143.sepBoth_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core143.prev_round_h' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core143.same_round_h' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core143.common_den_sep' depends on axioms: [propext]
+'Core143.OldOK.sepBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core143.extend_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core143.same_den_multiple_not_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core143.sep_same_den_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit status: 0
